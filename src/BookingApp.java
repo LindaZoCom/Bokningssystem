@@ -1,31 +1,69 @@
+import java.util.Scanner;
+
 public class BookingApp {
     public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int choice = 0;
 
-        String customerName = "Amina";
-        int numberOfGuests = 3;
-        double pricePerGuest = 249.99;
-        boolean bookingConfirmed = true;
-        char bookingCode = 'A';
+        while (choice != 3) {
+            System.out.println("=== Bokningssystem ===");
+            System.out.println("1. Skapa bokning");
+            System.out.println("2. Visa exempelbokning");
+            System.out.println("3. Avsluta");
 
-        numberOfGuests = 4;
+            System.out.println("Välj ett alternativ: ");
+            choice = scanner.nextInt();
+            scanner.nextLine();
 
-        double totalPrice = numberOfGuests * pricePerGuest;
-        double studentDiscount = 50.0;
-        double totalDiscount = numberOfGuests * studentDiscount;
-        double priceAfterDiscount = totalPrice - totalDiscount;
+            switch (choice) {
+                case 1 -> {
+                    System.out.print("Vad heter kunden? ");
+                    String customerName = scanner.nextLine();
 
+                    System.out.print("Hur många gäster? ");
+                    int numberOfGuests = scanner.nextInt();
+                    scanner.nextLine();
 
+                    //Lösningsidé 1 för Gemensam uppgift
+//                    if (numberOfGuests <= 0) {
+//                        System.out.println("Antal gäster måste vara minst 1.");
+//                    } else if (numberOfGuests >= 10) {
+//                        System.out.println("\nBokning skapad för " + customerName + ".");
+//                        System.out.println("Stor gruppbokning.");
+//                    } else if (numberOfGuests >= 5) {
+//                        System.out.println("\nBokning skapad för " + customerName + ".");
+//                        System.out.println("Gruppbokning med rabatt.");
+//                    } else {
+//                        System.out.println("\nBokning skapad för " + customerName + ".");
+//                        System.out.println("Vanlig bokning.");
+//                    }
+//                }
 
+//                    //Lösnings idé 2 för Gemensam uppgift
+                    if (numberOfGuests <= 0) {
+                        System.out.println("Antal gäster måste vara minst 1.");
+                    } else {
+                        System.out.println("\nBokning skapad för " + customerName + ".");
 
-        System.out.println("Kund: " + customerName);
-        System.out.println("Antal gäster: " + numberOfGuests);
-        System.out.println("Pris per gäst: " + pricePerGuest + " kr");
-        System.out.println("Bekräftad: " + bookingConfirmed);
-        System.out.println("Bokningskod: " + bookingCode);
-        System.out.println("Totalt pris: " + totalPrice + " kr");
-        System.out.println("Total rabatt: " + totalDiscount + " kr");
-        System.out.println("Pris efter rabatt: " + priceAfterDiscount + " kr");
+                        if (numberOfGuests >= 10) {
+                            System.out.println("Stor gruppbokning.");
+                        } else if (numberOfGuests >= 5) {
+                            System.out.println("Gruppbokning med rabatt.");
+                        } else {
+                            System.out.println("Vanlig bokning.");
+                        }
+                    }
+                }
 
+                    case 2 -> {
+                    System.out.println("Exempelbokning: ");
+                    System.out.println("Kund: Amina");
+                    System.out.println("Antal gäster: 4 ");
+                }
+                case 3 -> System.out.println("Tack och hej!");
+                default -> System.out.println("Ogiltigt menyval. Försök igen.");
+            }
 
+        }
     }
 }
